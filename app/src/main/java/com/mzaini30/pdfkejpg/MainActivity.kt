@@ -1,10 +1,8 @@
-package com.example.pdftojpg
+package com.mzaini30.pdfkejpg
 
-import android.Manifest
 import android.app.*
 import android.os.*
 import android.content.*
-import android.content.pm.PackageManager
 import android.graphics.*
 import android.graphics.pdf.PdfRenderer
 import android.net.Uri
@@ -40,8 +38,6 @@ class MainActivity : Activity() {
         status.text = "Sedang mengolah…"
         Executors.newSingleThreadExecutor().execute {
             try {
-                val canPublic = if (Build.VERSION.SDK_INT >= 29) true
-                else checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED
                 contentResolver.openFileDescriptor(uri, "r")!!.use { pfd ->
                     PdfRenderer(pfd).use { pdf ->
                         val base = getName(uri).substringBeforeLast('.', getName(uri))
@@ -52,12 +48,11 @@ class MainActivity : Activity() {
                                 val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
                                 bmp.eraseColor(Color.WHITE)
                                 page.render(bmp, null, null, PdfRenderer.Page.RENDER_MODE_FOR_PRINT)
-                                saveJpeg(bmp, "${base}_${String.format("%0${digits}d", i + 1)}.jpg", canPublic)
+                                saveJpeg(bmp, "${base}_${String.format("%0${digits}d", i + 1)}.jpg")
                                 bmp.recycle()
                             }
                         }
-                        val where = if (canPublic) "Download/PdfToJpg (bisa dilihat di file manager)" else "folder private aplikasi (izin penyimpanan tidak diberikan)"
-                        runOnUiThread { status.text = "Selesai: ${pdf.pageCount} JPG tersimpan di $where." }
+                        runOnUiThread { status.text = "Selesai: ${pdf.pageCount} JPG tersimpan di Download/PdfToJpg (bisa dilihat di file manager)." }
                     }
                 }
             } catch (e: Exception) {
@@ -66,26 +61,17 @@ class MainActivity : Activity() {
         }
     }
 
-    private fun saveJpeg(bmp: Bitmap, name: String, publicDir: Boolean) {
-        if (publicDir && Build.VERSION.SDK_INT >= 29) {
-            val v = ContentValues().apply {
-                put(MediaStore.MediaColumns.DISPLAY_NAME, name)
-                put(MediaStore.MediaColumns.MIME_TYPE, "image/jpeg")
-                put(MediaStore.MediaColumns.RELATIVE_PATH, "Download/PdfToJpg")
-                put(MediaStore.MediaColumns.IS_PENDING, 1)
-            }
-            val item = contentResolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, v)!!
-            contentResolver.openOutputStream(item)!!.use { bmp.compress(Bitmap.CompressFormat.JPEG, 95, it) }
-            v.clear(); v.put(MediaStore.MediaColumns.IS_PENDING, 0)
-            contentResolver.update(item, v, null, null)
-        } else {
-            val dir = if (publicDir)
-                File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "PdfToJpg")
-            else
-                File(getExternalFilesDir(null), "converted")
-            dir.mkdirs()
-            FileOutputStream(File(dir, name)).use { bmp.compress(Bitmap.CompressFormat.JPEG, 95, it) }
+    private fun saveJpeg(bmp: Bitmap, name: String) {
+        val v = ContentValues().apply {
+            put(MediaStore.MediaColumns.DISPLAY_NAME, name)
+            put(MediaStore.MediaColumns.MIME_TYPE, "image/jpeg")
+            put(MediaStore.MediaColumns.RELATIVE_PATH, "Download/PdfToJpg")
+            put(MediaStore.MediaColumns.IS_PENDING, 1)
         }
+        val item = contentResolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, v)!!
+        contentResolver.openOutputStream(item)!!.use { bmp.compress(Bitmap.CompressFormat.JPEG, 95, it) }
+        v.clear(); v.put(MediaStore.MediaColumns.IS_PENDING, 0)
+        contentResolver.update(item, v, null, null)
     }
 
     private fun getName(u: Uri): String {
