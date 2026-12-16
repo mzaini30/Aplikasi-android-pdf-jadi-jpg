@@ -9,3 +9,23 @@ android { namespace = "com.mzaini30.pdfkejpg"; compileSdk = 36
 }
 
 dependencies { implementation 'com.google.android.gms:play-services-ads:23.6.0' }
+
+// Release signing: kredensial di keystore/keystore.properties (gitignored; file keystore di keystore/mzaini30.key)
+android {
+    def ks = new Properties()
+    def kf = rootProject.file("keystore/keystore.properties")
+    if (kf.exists()) {
+        kf.withInputStream { ks.load(it) }
+        signingConfigs {
+            release {
+                storeFile rootProject.file("keystore/mzaini30.key")
+                storePassword ks.getProperty("storePassword")
+                keyAlias ks.getProperty("keyAlias")
+                keyPassword ks.getProperty("keyPassword")
+            }
+        }
+    }
+    buildTypes {
+        release { signingConfig signingConfigs.release }
+    }
+}
