@@ -3,7 +3,7 @@
 Aplikasi Android (Kotlin) untuk mengonversi PDF menjadi gambar JPG, satu file per halaman.
 
 ## Cara install (APK)
-1. Download APK terbaru: `dist/PdfToJpg-v1.2-debug.apk` (GitHub tidak menampilkan tombol download untuk file biner — klik **Code → Download ZIP** lalu ekstrak).
+1. Download APK terbaru: `dist/PdfToJpg-v1.3-debug.apk` (GitHub tidak menampilkan tombol download untuk file biner — klik **Code → Download ZIP** lalu ekstrak).
 2. Salin ke HP, buka, dan install. Saat diminta, izinkan **Install dari sumber tidak dikenal** di pengaturan.
 3. Buka aplikasi → **Pilih PDF** → hasil JPG tersimpan di **folder `Download/PdfToJpg`** (penyimpanan internal) — langsung terlihat di file manager & galeri.
 
