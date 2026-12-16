@@ -74,7 +74,7 @@ class MainActivity : Activity() {
                 put(MediaStore.MediaColumns.RELATIVE_PATH, "Download/PdfToJpg")
                 put(MediaStore.MediaColumns.IS_PENDING, 1)
             }
-            val item = contentResolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, v)!!
+            val item = contentResolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, v)!!
             contentResolver.openOutputStream(item)!!.use { bmp.compress(Bitmap.CompressFormat.JPEG, 95, it) }
             v.clear(); v.put(MediaStore.MediaColumns.IS_PENDING, 0)
             contentResolver.update(item, v, null, null)
