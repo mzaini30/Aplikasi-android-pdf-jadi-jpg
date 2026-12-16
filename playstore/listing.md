@@ -7,9 +7,9 @@ Semua teks di bawah siap salin ke Google Play Console. Batas karakter: judul 30,
 PDF ke JPG - Konverter Cepat
 ```
 
-## Deskripsi Singkat (66/80 karakter)
+## Deskripsi Singkat (79/80 karakter)
 ```
-Konversi PDF ke JPG cepat & gratis. Tanpa internet, privasi terjaga.
+Konversi PDF ke JPG cepat & gratis. Privasi terjaga - file tidak keluar dari HP.
 ```
 
 ## Deskripsi Lengkap
@@ -26,24 +26,24 @@ CARA PAKAI
 
 KEUNGGULAN
 • Cepat - halaman diproses satu per satu tanpa lag
-• Offline total - tidak butuh internet sama sekali
-• Gratis & tanpa iklan
+• Offline total - konversi tidak butuh internet (kecuali memuat iklan)
+• Gratis - didanai iklan
 • Kualitas tinggi - render 2x resolusi asli, JPEG 95%
 • Rapi - nama file otomatis mengikuti nama PDF + nomor halaman (mis. naskah_01.jpg, naskah_02.jpg)
 
 PRIVASI
-Semua pemrosesan dilakukan langsung di perangkat Anda. File PDF tidak pernah diunggah ke mana pun. Tidak ada data pribadi yang dikumpulkan.
+Semua konversi PDF dilakukan di perangkat Anda. File tidak diunggah ke mana pun. Aplikasi menampilkan iklan melalui Google AdMob; Google dapat mengumpulkan data untuk kepentingan iklan (lihat Detail Data Safety Play Store + DFL Google AdMob).
 
 KEMANPUAN & HARGA
-Gratis. Tidak ada langganan, tidak ada pembelian dalam aplikasi, tidak ada iklan.
+Gratis. Tidak ada langganan dan tidak ada pembelian dalam aplikasi. Didanai iklan (AdMob): satu banner di layar utama + interstitial setelah konversi selesai.
 
 Punya saran atau menemukan bug? Hubungi kami: muhzaini30@gmail.com
 ```
 
 ## Kategori & Penilaian
 - Kategori: **Alat** (Tools)
-- Rating konten: untuk semua usia — tanpa iklan, tanpa pembelian in-app, tanpa konten sensitif
-- Kebijakan: app **tidak mengumpulkan data** → di Play Console jawab "Tidak" untuk semua pertanyaan pengumpulan data; tetap lampirkan halaman kebijakan privasi (template: "aplikasi ini tidak mengumpulkan/membagi data pengguna; data diproses lokal").
+- Rating konten: untuk semua usia — tanpa pembelian in-app, tanpa konten sensitif; ada iklan (Google AdMob)
+- Kebijakan: konversi diproses lokal, tapi app menampilkan iklan AdMob → di formulir Data Safety: centang data yang dikumpulkan oleh **SDK Google AdMob** (lihat DFL: developers.google.com/ads/data-safety), bukan data developer sendiri. Tetap lampirkan halaman kebijakan privasi sederhana ("file tidak diunggah; iklan disajikan oleh Google").
 
 ## Kontak
 - Email developer: `muhzaini30@gmail.com`

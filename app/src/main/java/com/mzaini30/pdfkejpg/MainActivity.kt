@@ -10,12 +10,25 @@ import android.provider.MediaStore
 import android.provider.OpenableColumns
 import android.view.*
 import android.widget.*
+import com.google.android.gms.ads.AdError
+import com.google.android.gms.ads.AdRequest
+import com.google.android.gms.ads.AdSize
+import com.google.android.gms.ads.AdView
+import com.google.android.gms.ads.FullScreenContentCallback
+import com.google.android.gms.ads.LoadAdError
+import com.google.android.gms.ads.MobileAds
+import com.google.android.gms.ads.interstitial.InterstitialAd
+import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback
 import java.io.*
 import java.util.concurrent.Executors
 
 class MainActivity : Activity() {
     private lateinit var status: TextView
     private val picker = 42
+    private val bannerId = "ca-app-pub-5171594202853468/9643478611"
+    private val interstitialId = "ca-app-pub-5171594202853468/6612147288"
+    private var interstitial: InterstitialAd? = null
+    private var lastAdShown = 0L
 
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
@@ -26,7 +39,28 @@ class MainActivity : Activity() {
             setOnClickListener { startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT).apply { type = "application/pdf"; addCategory(Intent.CATEGORY_OPENABLE) }, picker) }
         }
         status = TextView(this).apply { text = "Pilih file PDF untuk mulai.\nHasil JPG disimpan di folder Download/PdfToJpg."; textSize = 16f; setPadding(0, 30, 0, 0) }
-        layout.addView(title); layout.addView(button); layout.addView(status); setContentView(layout)
+        layout.addView(title); layout.addView(button); layout.addView(status)
+        layout.addView(AdView(this).apply {
+            setAdSize(AdSize.BANNER); setAdUnitId(bannerId)
+            MobileAds.initialize(this@MainActivity) {}
+            loadAd(AdRequest.Builder().build())
+        })
+        setContentView(layout)
+        loadInterstitial()
+    }
+
+    private fun loadInterstitial() {
+        InterstitialAd.load(this, interstitialId, AdRequest.Builder().build(), object : InterstitialAdLoadCallback() {
+            override fun onAdLoaded(ad: InterstitialAd) {
+                interstitial = ad
+                ad.fullScreenContentCallback = object : FullScreenContentCallback() {
+                    override fun onAdDismissedFullScreenContent() { interstitial = null; loadInterstitial() }
+                    override fun onAdFailedToShowFullScreenContent(e: AdError) { interstitial = null; loadInterstitial() }
+                    override fun onAdShowedFullScreenContent() {}
+                }
+            }
+            override fun onAdFailedToLoad(e: LoadAdError) { interstitial = null }
+        })
     }
 
     override fun onActivityResult(r: Int, c: Int, d: Intent?) {
@@ -52,7 +86,12 @@ class MainActivity : Activity() {
                                 bmp.recycle()
                             }
                         }
-                        runOnUiThread { status.text = "Selesai: ${pdf.pageCount} JPG tersimpan di Download/PdfToJpg (bisa dilihat di file manager)." }
+                        runOnUiThread {
+                            status.text = "Selesai: ${pdf.pageCount} JPG tersimpan di Download/PdfToJpg (bisa dilihat di file manager)."
+                            val now = System.currentTimeMillis()
+                            val ad = interstitial
+                            if (ad != null && now - lastAdShown >= 30_000L) { lastAdShown = now; ad.show(this) }
+                        }
                     }
                 }
             } catch (e: Exception) {
